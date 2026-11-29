@@ -22,6 +22,16 @@ Active budgets remain until transfers finish. Limited idle budgets keep their to
 
 The stream writer preserves status, Content-Length, ETags, Range and streaming while preventing copy/sendfile fast paths from bypassing accounting. Throttled content responses use `Cache-Control: private, no-store`; unlimited preview caching retains its behavior. Previously cached client data cannot be recalled. Configure proxies/CDNs to stream downloads and honor cache headers: externally cached responses do not pass through the limiter. Proxy/socket buffering may cause short client-side bursts. Keep proxy idle timeouts compatible with slow streaming.
 
+## Large files and resume
+
+Healthy transfers have no fixed 60-second or total-duration cutoff in File Browser. The one-minute request-body deadline applies only while receiving a body and is cleared at EOF. A separate one-minute write-idle deadline still stops stalled receivers; it is refreshed as bytes are written. Proxy or CDN total-response timeouts can impose an additional limit and must allow the intended download duration.
+
+Single-file downloads, both private and public-share routes, support `HEAD`, `Accept-Ranges: bytes`, `206 Partial Content` and `Content-Range`. Open-ended, suffix and multipart byte ranges are supported, including offsets beyond 2 GiB. An unsatisfiable range returns `416` with the file's full size. Range/resume requests still share the same owner's speed budget.
+
+Clients can send the previous `Last-Modified` value in `If-Range` to resume the same file version. If that validator no longer matches, the server sends the full file with `200`; the client must restart rather than append that response to partial data. Raw-file responses do not currently generate ETags, so an unknown ETag validator also falls back to the full response. Authentication/share access is checked again for each resume request.
+
+The browser's normal file-download mechanism streams to disk; the app does not collect a multi-GiB download into a JavaScript Blob. Generated folder/multi-file archives are different: they stream on the fly and are not seekable, so they do not currently support Range/resume. The configured upload-size limit does not impose a download-size limit.
+
 ## Multiple containers: planned work
 
 **Download bandwidth is currently coordinated only within one container/process.** Independent containers each provide their own user budget, so distributing traffic across N containers can yield roughly N times the configured speed. Sticky routing does not guarantee distributed enforcement. The existing Redis upload-cache option does not change this.
