@@ -25,13 +25,11 @@ test("upload settings honor deployment/user ceilings and reject large files befo
   try {
     await page.goto("settings/global");
     await expect(
-      page.getByText(
-        /FB_MAX_UPLOAD_SIZE enforces a deployment ceiling of 100 GiB/
-      )
+      page.getByText(/Capped at 100 GiB by FB_MAX_UPLOAD_SIZE/)
     ).toBeVisible();
     await page.locator("#global-upload-limit").fill("200 GiB");
     await expect(page.getByRole("status")).toContainText(
-      "Effective global limit: 100 GiB"
+      "Effective limit: 100 GiB"
     );
     const saved = page.waitForResponse(
       (response) =>
@@ -70,9 +68,7 @@ test("upload settings honor deployment/user ceilings and reject large files befo
     expect((await userSaved).status()).toBe(200);
     await page.reload();
     await expect(page.locator("#user-upload-limit")).toHaveValue("8 B");
-    await expect(
-      page.getByText("Effective limit for this user: 8 B per file.")
-    ).toBeVisible();
+    await expect(page.getByText("Effective limit: 8 B per file")).toBeVisible();
     await page.goto("files/");
     const requests: { method: string; offset?: string }[] = [];
     page.on("request", (request) => {

@@ -38,7 +38,9 @@ test("download speed settings persist global, inherited, custom and unlimited po
     await page.locator("#global-download-rate-mode").selectOption("limited");
     await page.locator("#global-download-rate").fill("8 KiB/s");
     await expect(
-      page.getByText(/shared budget applies within one File Browser container/)
+      page.getByText(
+        /Shared across each user's downloads and public shares. Applies per instance./
+      )
     ).toBeVisible();
     const saved = page.waitForResponse(
       (res) =>
@@ -54,11 +56,7 @@ test("download speed settings persist global, inherited, custom and unlimited po
     await expect(page.locator("#user-download-rate-mode")).toHaveValue(
       "inherit"
     );
-    await expect(
-      page.getByText(
-        "Effective download speed: 8 KiB/s, shared across all transfers."
-      )
-    ).toBeVisible();
+    await expect(page.getByText("Effective speed: 8 KiB/s")).toBeVisible();
     await page.locator("#user-download-rate-mode").selectOption("limited");
     await page.locator("#user-download-rate").fill("4 KiB/s");
     await saveUser();

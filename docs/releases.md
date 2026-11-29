@@ -2,21 +2,24 @@
 
 File Browser 3 is published from https://github.com/ToolsLib/filebrowser3.
 The public Docker Hub image is `toolslib/filebrowser3`.
-The current stable release is **[v1.0.0](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.0.0)**,
-based on the application tested in RC4. It includes configurable upload/download
-limits, editable share management and the New creation menu. Releases
+The current stable release is **[v1.1.0](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.1.0)**,
+with an HTTP streaming command console, the large-download timeout fix and
+simpler settings. Preserve existing volumes and reload browser tabs after upgrading.
+Custom command clients must migrate to HTTP POST/NDJSON; see [command execution](command-execution.md).
+Releases
 provide standalone archives, checksums and a multi-platform image; check the
 release page and linked Actions run for publication status.
 
 ## Release channels
 
-- GitHub tags use `v1.0.0`; container tags omit `v`, for example
-  `toolslib/filebrowser3:1.0.0`.
+- GitHub tags use `v1.1.0`; container tags omit `v`, for example
+  `toolslib/filebrowser3:1.1.0`.
 - Release candidates are GitHub prereleases and get only their exact version
   image tag. They never update `latest`, major or minor tags.
 - Stable releases get their exact image tag, then major/minor/`latest` aliases
-  after validation. For 1.0.0, `1.0.0`, `1.0`, `1` and `latest` resolve to the
-  same multi-platform digest. Aliases advance with later stable releases;
+  after validation. For 1.1.0, `1.1.0`, `1.1`, `1` and `latest` resolve to the
+  same multi-platform digest. The `1.0` channel remains on its existing release.
+  Aliases advance within their version channel with later stable releases;
   pin an exact version or digest when upgrades need explicit review.
   Published Git tags and exact-version image tags must not
   be moved to another commit. Use the published image digest for immutable
@@ -77,8 +80,8 @@ Before creating the tag:
 5. Create an annotated tag and push it, for example:
 
    ```text
-   git tag -a v1.0.0 -m "File Browser 3 v1.0.0"
-   git push origin v1.0.0
+   git tag -a v1.1.0 -m "File Browser 3 v1.1.0"
+   git push origin v1.1.0
    ```
 
 The workflow repeats its required checks for the tagged commit. A failed run
@@ -97,7 +100,7 @@ Docker Compose and Node 26 are needed for the repository's secret helper; a Go
 compiler is not required when using `--image`:
 
 ```text
-node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.0.0
+node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.1.0
 docker compose -f compose.release.yaml -f compose.loopback.yaml up -d --wait
 ```
 
@@ -109,7 +112,7 @@ proxy, omit `compose.loopback.yaml` so Secure cookies remain enabled.
 Optional Redis is supported with the same override:
 
 ```text
-node docker/local/prepare-secrets.mjs --redis --image toolslib/filebrowser3:1.0.0
+node docker/local/prepare-secrets.mjs --redis --image toolslib/filebrowser3:1.1.0
 docker compose -f compose.release.yaml -f compose.redis.yaml up -d --wait
 ```
 
