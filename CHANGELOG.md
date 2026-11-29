@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## File Browser 3 — 1.1.0
+
+Stable release of the HTTP streaming command console and large-download fix tested in 1.1.0-rc.1/rc.2, with shorter settings descriptions and labels in English and French.
+
+- Replace the optional command console's WebSocket transport with authenticated HTTP POST/NDJSON and remove `github.com/gorilla/websocket`. Stream output and exit status, support cancellation, and document proxy buffering and custom-client migration.
+- Fix healthy HTTP/1 downloads being interrupted after one minute. Preserve stalled-transfer protection and single-file private/public Range/resume support, including offsets beyond 2 GiB.
+- Simplify upload/download settings, chunked-upload labels, branding and command help. Keep enforced upload ceilings and effective limits visible.
+- Keep dependency vulnerability scans in the separate optional manual workflow; required test/build gates remain.
+- Publish `1.1.0`, `1.1`, `1` and `latest` from the same validated multi-platform image digest. The `1.0` image channel remains on its existing release.
+
+Preserve file, database and configuration volumes and reload existing browser tabs after upgrading. Users, shares and transfer policies are retained. Custom command clients must migrate from WebSocket GET to HTTP POST/NDJSON; see [command execution](docs/command-execution.md). Disable response buffering on the command route. Generated archives remain non-resumable, download budgets remain process-local, and the Alpine runtime base is unchanged.
+
 ## File Browser 3 — 1.1.0-rc.2
 
 - Fix healthy HTTP/1 file downloads being interrupted after one minute by clearing incoming-body read deadlines at EOF; preserve stalled-body/write protection and verify private/public resume and byte ranges beyond 2 GiB.

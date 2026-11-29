@@ -102,7 +102,7 @@ It requires Docker, Node 26 and available ports 18090–18094. It starts only ge
 > If using Docker and you want to add a new command that is not in the base image, build a custom image using `toolslib/filebrowser3` as the base. Install packages as root, then restore the unprivileged runtime user. For example:
 > 
 > ```docker
-> FROM toolslib/filebrowser3:1.0.0
+> FROM toolslib/filebrowser3:1.1.0
 > USER root
 > RUN apk add --no-cache git
 > USER 1000:1000
