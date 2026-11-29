@@ -2,6 +2,8 @@
 
 Started: 16 November 2026.
 
+Download review, 29 November 2026: [confirmed one-minute download cutoff and fix prepared for v1.1.0-rc.2](2026-11-29-download-cutoff.md), including real-time before/after reproduction, private/public resume, 3 GiB Range coverage and preserved stall protection.
+
 Toolchain update, 17 November 2026: Go 1.27.4 is now the minimum supported version and the sole Go version in CI. Tests and vulnerability scans still cover Linux and Windows, including Linux race checks. Earlier dated reports retain the Go 1.26 results recorded during those reviews.
 
 CI policy update, 24 November 2026: Go vulnerability scans and the frontend dependency audit now run only through the separate **Vulnerability checks (optional)** manual workflow. Main CI and release publication retain their tests, lint, build and Compose gates; vulnerability checks are no longer required merge/publication gates. Earlier dated scan results remain historical validation evidence.

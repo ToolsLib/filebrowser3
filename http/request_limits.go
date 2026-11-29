@@ -70,7 +70,14 @@ type idleBody struct {
 
 func (b *idleBody) Read(buffer []byte) (int, error) {
 	_ = b.controller.SetReadDeadline(time.Now().Add(streamIdleTimeout))
-	return b.ReadCloser.Read(buffer)
+	n, err := b.ReadCloser.Read(buffer)
+	if err == io.EOF {
+		// This deadline protects the incoming body, not the response. On
+		// HTTP/1 it also affects net/http's background disconnect read;
+		// leaving it armed cancels healthy downloads after one minute.
+		_ = b.controller.SetReadDeadline(time.Time{})
+	}
+	return n, err
 }
 
 // Keep deadline updates on streaming writes, rather than imposing a maximum
@@ -150,7 +157,9 @@ func requestLimits(next http.Handler, server *settings.Server) http.Handler {
 			}
 		}
 		controller := http.NewResponseController(w)
-		_ = controller.SetReadDeadline(time.Now().Add(streamIdleTimeout))
+		if r.Body != nil {
+			_ = controller.SetReadDeadline(time.Now().Add(streamIdleTimeout))
+		}
 		originalBody := r.Body
 		defer func() {
 			// Keep a deadline while the server drains an early-rejected body.

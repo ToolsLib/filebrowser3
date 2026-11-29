@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+## File Browser 3 — 1.1.0-rc.2
+
+- Fix healthy HTTP/1 file downloads being interrupted after one minute by clearing incoming-body read deadlines at EOF; preserve stalled-body/write protection and verify private/public resume and byte ranges beyond 2 GiB.
+
+Preserve existing file, database and configuration volumes when upgrading. This fixes transfer lifetime handling without adding a download-size limit or changing the upload/download policies. Generated folder archives remain non-resumable; single-file private/public downloads support Range/resume.
+
+## File Browser 3 — 1.1.0-rc.1
+
 - Replace the command console's WebSocket transport with authenticated HTTP streaming and remove `github.com/gorilla/websocket`, resolving GO-2026-6278 by removing the dependency.
 - Stream partial output and exit status, add Cancel and navigation/close cancellation, bound retained console output, and stop command process groups/jobs on abort or timeout. Flush events and heartbeats through reverse proxies; document buffering requirements and the POST API migration.
 - Move Go vulnerability scans and the frontend dependency audit out of main CI/release gates into a separate manual-only Vulnerability checks (optional) workflow.
