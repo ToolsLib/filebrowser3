@@ -171,7 +171,6 @@
             />
           </p>
           <p class="small">{{ t("settings.globalDownloadRateHelp") }}</p>
-          <p class="small">{{ t("settings.downloadSingleContainer") }}</p>
 
           <h3>{{ t("settings.tusUploads") }}</h3>
 
