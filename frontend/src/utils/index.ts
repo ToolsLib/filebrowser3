@@ -1,9 +1,9 @@
-import { partial } from "filesize";
+import { formatFileSize } from "./file-size";
 
 /**
  * Formats filesize as KiB/MiB/...
  */
-export const filesize = partial({ base: 2 });
+export const filesize = formatFileSize;
 
 export const vClickOutside = {
   created(el: HTMLElement, binding: any) {

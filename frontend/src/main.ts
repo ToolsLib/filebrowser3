@@ -5,7 +5,7 @@ import type {
   ToastOptions,
   PluginOptions,
 } from "vue-toastification/dist/types/types";
-import createPinia from "@/stores";
+import { createPinia } from "pinia";
 import router from "@/router";
 import i18n, { isRtl, setLocale, detectLocale } from "@/i18n";
 import App from "@/App.vue";
@@ -23,7 +23,7 @@ dayjs.extend(localizedFormat);
 dayjs.extend(relativeTime);
 dayjs.extend(duration);
 
-const pinia = createPinia(router);
+const pinia = createPinia();
 
 const app = createApp(App);
 

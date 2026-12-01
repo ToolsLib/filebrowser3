@@ -24,9 +24,11 @@ The stream writer preserves status, Content-Length, ETags, Range and streaming w
 
 ## Large files and resume
 
+Folder downloads use focused streaming ZIP/TAR writers and the individual codecs required by the existing nine formats: ZIP, TAR, TAR.GZ, TAR.BZ2, TAR.XZ, TAR.LZ4, TAR.SZ, TAR.BR and TAR.ZST. Archive creation does not load RAR/7z readers or a general format registry. The confined, bounded manifest still filters permissions and unsafe names before opening files; cancellation, source closure and finalization errors propagate through the stream. Large files are not buffered in memory. Compression bytes may differ from earlier versions, but formats and extracted contents are retained.
+
 Healthy transfers have no fixed 60-second or total-duration cutoff in File Browser. The one-minute request-body deadline applies only while receiving a body and is cleared at EOF. A separate one-minute write-idle deadline still stops stalled receivers; it is refreshed as bytes are written. Proxy or CDN total-response timeouts can impose an additional limit and must allow the intended download duration.
 
-Single-file downloads, both private and public-share routes, support `HEAD`, `Accept-Ranges: bytes`, `206 Partial Content` and `Content-Range`. Open-ended, suffix and multipart byte ranges are supported, including offsets beyond 2 GiB. An unsatisfiable range returns `416` with the file's full size. Range/resume requests still share the same owner's speed budget.
+Single-file GET downloads, both private and public-share routes, support `Accept-Ranges: bytes`, `206 Partial Content` and `Content-Range`. Open-ended, suffix and multipart byte ranges are supported, including offsets beyond 2 GiB. An unsatisfiable range returns `416` with the file's full size. Range/resume requests still share the same owner's speed budget. The authenticated `/api/raw` route exposes GET, not HEAD; use a Range GET when checking or resuming content.
 
 Clients can send the previous `Last-Modified` value in `If-Range` to resume the same file version. If that validator no longer matches, the server sends the full file with `200`; the client must restart rather than append that response to partial data. Raw-file responses do not currently generate ETags, so an unknown ETag validator also falls back to the full response. Authentication/share access is checked again for each resume request.
 

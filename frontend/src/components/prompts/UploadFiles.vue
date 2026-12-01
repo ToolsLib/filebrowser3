@@ -74,7 +74,7 @@ import { storeToRefs } from "pinia";
 import { computed, ref, watch } from "vue";
 import buttons from "@/utils/buttons";
 import { useI18n } from "vue-i18n";
-import { partial } from "filesize";
+import { formatFileSize } from "@/utils/file-size";
 
 const { t } = useI18n({});
 
@@ -87,8 +87,8 @@ const uploadStore = useUploadStore();
 
 const { sentBytes, totalBytes } = storeToRefs(uploadStore);
 
-const byteToMbyte = partial({ exponent: 2 });
-const byteToKbyte = partial({ exponent: 1 });
+const byteToMbyte = (bytes: number) =>
+  formatFileSize(bytes, { base: 1000, exponent: 2 });
 
 const sentPercent = computed(() =>
   ((uploadStore.sentBytes / uploadStore.totalBytes) * 100).toFixed(2)
@@ -100,10 +100,10 @@ const speedText = computed(() => {
   const bytes = speed.value;
 
   if (bytes < 1024 * 1024) {
-    const kb = parseFloat(byteToKbyte(bytes));
+    const kb = bytes / 1000;
     return `${kb.toFixed(2)} KB`;
   } else {
-    const mb = parseFloat(byteToMbyte(bytes));
+    const mb = bytes / 1000 ** 2;
     return `${mb.toFixed(2)} MB`;
   }
 });

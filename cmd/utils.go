@@ -11,8 +11,6 @@ import (
 	"strings"
 
 	"github.com/asdine/storm/v3"
-	homedir "github.com/mitchellh/go-homedir"
-	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 	"github.com/spf13/viper"
@@ -75,7 +73,7 @@ func generateEnvKeyReplacements(cmd *cobra.Command) []string {
 
 	cmd.Flags().VisitAll(func(f *pflag.Flag) {
 		oldName := strings.ToUpper(f.Name)
-		newName := strings.ToUpper(lo.SnakeCase(f.Name))
+		newName := environmentKey(f.Name)
 		replacements = append(replacements, oldName, newName)
 	})
 
@@ -93,7 +91,7 @@ func initViper(cmd *cobra.Command) (*viper.Viper, error) {
 
 	// Configuration file
 	if cfgFile == "" {
-		home, err := homedir.Dir()
+		home, err := homeDirectory()
 		if err != nil {
 			return nil, err
 		}

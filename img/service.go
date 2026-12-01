@@ -11,7 +11,7 @@ import (
 
 	"github.com/disintegration/imaging"
 	"github.com/dsoprea/go-exif/v3"
-	"github.com/marusama/semaphore/v2"
+	"golang.org/x/sync/semaphore"
 
 	exifcommon "github.com/dsoprea/go-exif/v3/common"
 )
@@ -30,16 +30,16 @@ const (
 
 // Service
 type Service struct {
-	sem    semaphore.Semaphore
-	memory semaphore.Semaphore
+	sem    *semaphore.Weighted
+	memory *semaphore.Weighted
 }
 
 const imageMemoryMiB = 384
 
 func New(workers int) *Service {
 	return &Service{
-		sem:    semaphore.New(workers),
-		memory: semaphore.New(imageMemoryMiB),
+		sem:    semaphore.NewWeighted(int64(workers)),
+		memory: semaphore.NewWeighted(imageMemoryMiB),
 	}
 }
 
@@ -167,7 +167,7 @@ func (s *Service) Resize(ctx context.Context, in io.Reader, width, height int, o
 		return err
 	}
 	wrappedReader = io.MultiReader(&probe, wrappedReader)
-	weight := int((int64(dimensions.Width)*int64(dimensions.Height)*16 + (1 << 20) - 1) >> 20)
+	weight := (int64(dimensions.Width)*int64(dimensions.Height)*16 + (1 << 20) - 1) >> 20
 	if weight < 1 {
 		weight = 1
 	}

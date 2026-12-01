@@ -179,7 +179,7 @@
 </template>
 
 <script setup lang="ts">
-import { useStorage } from "@vueuse/core";
+import { useStoredValue } from "@/utils/browser-state";
 import { useAuthStore } from "@/stores/auth";
 import { useFileStore } from "@/stores/file";
 import { useLayoutStore } from "@/stores/layout";
@@ -221,18 +221,19 @@ import { useI18n } from "vue-i18n";
 // Prevents browser memory issues with large files
 const CSV_MAX_SIZE = 5 * 1024 * 1024;
 
-const location = useStorage<string | number>("book-progress", 0, undefined, {
-  serializer: {
-    read: (v) => JSON.parse(v),
-    write: (v) => JSON.stringify(v),
-  },
-});
-const size = useStorage("book-size", 120, undefined, {
-  serializer: {
-    read: (v) => JSON.parse(v),
-    write: (v) => JSON.stringify(v),
-  },
-});
+const location = useStoredValue<string | number>(
+  "book-progress",
+  0,
+  (value): value is string | number =>
+    typeof value === "string" ||
+    (typeof value === "number" && Number.isFinite(value))
+);
+const size = useStoredValue(
+  "book-size",
+  120,
+  (value): value is number =>
+    typeof value === "number" && Number.isFinite(value)
+);
 
 const locationChange = (epubcifi: string) => {
   location.value = epubcifi;

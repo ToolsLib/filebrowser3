@@ -129,7 +129,7 @@
 
 <script>
 import { reactive } from "vue";
-import { useMediaQuery } from "@vueuse/core";
+import { useMediaQuery } from "@/utils/browser-state";
 import { mapActions, mapState } from "pinia";
 import { useAuthStore } from "@/stores/auth";
 import { useFileStore } from "@/stores/file";
