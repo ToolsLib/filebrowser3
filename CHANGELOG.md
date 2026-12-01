@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- Remove dead frontend stores/helpers, obsolete tooling and review probes, old upstream installation commands and documentation images; keep contributor attribution and current regression tests.
+- Replace narrow VueUse/filesize usage with scoped browser-state helpers and shared formatting; remove unused/redundant development dependencies and obsolete translation keys. Align the KaTeX declaration with its supported peer range.
+- Replace the general archive library with focused ZIP/TAR writers and required codecs, preserving all nine download formats while removing unused archive readers. Preserve confinement and cancellation, and propagate archive finalization failures.
+- Replace narrow Go helper dependencies with standard-library configuration helpers and the existing weighted semaphore package. Preserve existing flag-to-environment mappings and image memory/concurrency safeguards.
+- Replace `.claude` guidance with root `AGENTS.md` instructions for Codex.
+
 ## File Browser 3 — 1.1.0
 
 Stable release of the HTTP streaming command console and large-download fix tested in 1.1.0-rc.1/rc.2, with shorter settings descriptions and labels in English and French.
@@ -84,7 +90,7 @@ Existing stateless clients must sign in again; see [session migration](docs/sess
 
 The entries below preserve the inherited upstream changelog.
 
-All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
+The following entries preserve the upstream release history. This fork uses the release process documented in [releases](docs/releases.md).
 
 ## [2.63.23](https://github.com/filebrowser/filebrowser/compare/v2.63.22...v2.63.23) (2026-07-27)
 ## [2.63.22](https://github.com/filebrowser/filebrowser/compare/v2.63.21...v2.63.22) (2026-07-27)

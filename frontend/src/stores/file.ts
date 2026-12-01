@@ -24,14 +24,6 @@ export const useFileStore = defineStore("file", {
   getters: {
     selectedCount: (state) => state.selected.length,
     selectedSet: (state) => new Set(state.selected),
-    // route: () => {
-    //   const routerStore = useRouterStore();
-    //   return routerStore.router.currentRoute;
-    // },
-    // isFiles: (state) => {
-    //   const layoutStore = useLayoutStore();
-    //   return !layoutStore.loading && state.route._value.name === "Files";
-    // },
     isListing: (state) => {
       return state.isFiles && state?.req?.isDir;
     },

@@ -10,31 +10,9 @@ and Docker Hub `toolslib/filebrowser3`. The current stable release is `v1.1.0`;
 
 ## Binary
 
-Build this local fork using the [contributor build instructions](../CONTRIBUTING.md#build). The upstream package-manager/download commands below install archived upstream releases and do not include this fork's changes. They are retained as historical reference.
+Download the archive for your operating system and architecture from this fork's [Releases](https://github.com/ToolsLib/filebrowser3/releases), verify it against the attached `checksums.txt`, and extract it. Run the extracted binary with `filebrowser -r /path/to/your/files` (`filebrowser.exe` on Windows). Read [First Boot](#first-boot) before exposing the service.
 
-### Brew
-
-```sh
-brew tap filebrowser/tap
-brew install filebrowser
-filebrowser -r /path/to/your/files
-```
-
-### Unix
-
-```sh
-curl -fsSL https://raw.githubusercontent.com/filebrowser/get/master/get.sh | bash
-filebrowser -r /path/to/your/files
-```
-
-### Windows
-
-```sh
-iwr -useb https://raw.githubusercontent.com/filebrowser/get/master/get.ps1 | iex
-filebrowser -r /path/to/your/files
-```
-
-File Browser is now up and running. Read the ["First Boot"](#first-boot) section for more information.
+To build from source, follow the [contributor build instructions](../CONTRIBUTING.md#build). Upstream package-manager packages and installation scripts do not include this fork's changes.
 
 ## Docker
 

@@ -20,7 +20,7 @@ Fast network regressions shorten only the incoming-body deadline and pace respon
 
 Single-file private and public downloads already use `http.ServeContent`, so Range support required no implementation change. Tests verify:
 
-- `HEAD` reports a 3 GiB Content-Length and `Accept-Ranges: bytes`.
+- At the `ServeContent` handler level, `HEAD` reports a 3 GiB Content-Length and `Accept-Ranges: bytes`. This test does not expose a HEAD API route: the authenticated `/api/raw` router accepts GET only. API clients should use GET or Range GET.
 - `206` and correct Content-Range/content for requests crossing the 2 GiB boundary, open-ended ranges, suffix ranges and multipart ranges.
 - An unsatisfiable range returns `416` and `Content-Range: bytes */<size>`.
 - Matching `If-Range` dates preserve partial responses; stale dates or unknown ETags fall back to full `200` responses. Raw downloads do not currently generate ETags.

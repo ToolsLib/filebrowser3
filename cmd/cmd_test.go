@@ -3,7 +3,6 @@ package cmd
 import (
 	"testing"
 
-	"github.com/samber/lo"
 	"github.com/spf13/cobra"
 	"github.com/spf13/pflag"
 
@@ -31,7 +30,14 @@ func testEnvCollisions(t *testing.T, cmd *cobra.Command) {
 		}
 	}
 
-	duplicates := lo.FindDuplicates(envVariables)
+	seen := make(map[string]int)
+	duplicates := []string{}
+	for _, name := range envVariables {
+		seen[name]++
+		if seen[name] == 2 {
+			duplicates = append(duplicates, name)
+		}
+	}
 
 	if len(duplicates) > 0 {
 		t.Errorf("Found duplicate environment variable keys for command %q: %v", cmd.Name(), duplicates)

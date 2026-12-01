@@ -326,15 +326,7 @@ Start with G1, then security dependency updates from G4/G5 alongside G2. Keep th
 
 ## Reproduction and follow-up commands
 
-The saved [review probe source](reproduction/http_review_test.go.txt) uses the existing HTTP test helpers. Its `.go.txt` extension prevents normal Go package discovery from treating it as a separate test package. The [PowerShell runner](reproduction/run-go-review.ps1) maps it into `http/review_test.go` with a temporary Go overlay. The probes only manipulate temporary test directories and databases; they do not write a test file into the application source directory.
-
-From the repository root:
-
-```powershell
-pwsh -NoProfile -File docs/reviews/reproduction/run-go-review.ps1
-```
-
-At the baseline, expect failures for directory cleanup, invalid TUS length, concurrent TUS length, and HTML CSP. The symlink probe is expected to fail when it can create the link; it skips when the OS refuses link creation. A nonzero exit status is intentional until the corresponding fixes are implemented.
+At the review baseline, temporary overlay probes reproduced directory cleanup, invalid/concurrent TUS length and HTML CSP defects; the symlink probe skipped when Windows refused link creation. These probes were retired during the 30 November cleanup after permanent regression tests superseded them. Current coverage lives in [upload integrity](../../http/upload_integrity_test.go), [security headers](../../http/security_headers_test.go) and [filesystem rules](../../http/rules_path_test.go). Run the normal test suite below; this historical review does not require the old overlay runner.
 
 Standard checks for later implementation:
 

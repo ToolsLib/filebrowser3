@@ -16,7 +16,6 @@ import (
 	"github.com/filebrowser/filebrowser/v2/files"
 	"github.com/filebrowser/filebrowser/v2/fileutils"
 	"github.com/filebrowser/filebrowser/v2/users"
-	"github.com/mholt/archives"
 )
 
 func parseQueryFiles(r *http.Request, f *files.FileInfo, _ *users.User) ([]string, error) {
@@ -38,31 +37,6 @@ func parseQueryFiles(r *http.Request, f *files.FileInfo, _ *users.User) ([]strin
 	}
 
 	return fileSlice, nil
-}
-
-func parseQueryAlgorithm(r *http.Request) (string, archives.Archival, error) {
-	switch r.URL.Query().Get("algo") {
-	case "zip", "true", "":
-		return ".zip", archives.Zip{}, nil
-	case "tar":
-		return ".tar", archives.Tar{}, nil
-	case "targz":
-		return ".tar.gz", archives.CompressedArchive{Compression: archives.Gz{}, Archival: archives.Tar{}}, nil
-	case "tarbz2":
-		return ".tar.bz2", archives.CompressedArchive{Compression: archives.Bz2{}, Archival: archives.Tar{}}, nil
-	case "tarxz":
-		return ".tar.xz", archives.CompressedArchive{Compression: archives.Xz{}, Archival: archives.Tar{}}, nil
-	case "tarlz4":
-		return ".tar.lz4", archives.CompressedArchive{Compression: archives.Lz4{}, Archival: archives.Tar{}}, nil
-	case "tarsz":
-		return ".tar.sz", archives.CompressedArchive{Compression: archives.Sz{}, Archival: archives.Tar{}}, nil
-	case "tarbr":
-		return ".tar.br", archives.CompressedArchive{Compression: archives.Brotli{}, Archival: archives.Tar{}}, nil
-	case "tarzst":
-		return ".tar.zst", archives.CompressedArchive{Compression: archives.Zstd{}, Archival: archives.Tar{}}, nil
-	default:
-		return "", nil, errors.New("format not implemented")
-	}
 }
 
 func setContentDisposition(w http.ResponseWriter, r *http.Request, file *files.FileInfo) {
@@ -109,8 +83,8 @@ var errArchiveLimit = errors.New("archive exceeds 100000 entries; download small
 
 const maxArchiveEntries = 100000
 
-func archiveManifest(ctx context.Context, d *data, targets []string, commonPath string) ([]archives.FileInfo, error) {
-	result := make([]archives.FileInfo, 0)
+func archiveManifest(ctx context.Context, d *data, targets []string, commonPath string) ([]archiveEntry, error) {
+	result := make([]archiveEntry, 0)
 	seen := make(map[string]bool)
 	names := make(map[string]bool)
 	discovered := 0
@@ -152,7 +126,7 @@ func archiveManifest(ctx context.Context, d *data, targets []string, commonPath 
 				return fmt.Errorf("duplicate archive entry: %q", name)
 			}
 			names[name] = true
-			result = append(result, archives.FileInfo{FileInfo: info, NameInArchive: name, Open: func() (fs.File, error) {
+			result = append(result, archiveEntry{FileInfo: info, NameInArchive: name, Open: func() (fs.File, error) {
 				if err := ctx.Err(); err != nil {
 					return nil, err
 				}
