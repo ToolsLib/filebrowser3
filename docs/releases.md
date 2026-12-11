@@ -2,36 +2,29 @@
 
 File Browser 3 is published from https://github.com/ToolsLib/filebrowser3.
 The public Docker Hub image is `toolslib/filebrowser3`.
-The current stable release is **[v1.1.0](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.1.0)**,
-with an HTTP streaming command console, the large-download timeout fix and
-simpler settings. Preserve existing volumes and reload browser tabs after upgrading.
+The current stable release is **[v1.1.1](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.1.1)**,
+with Go 1.27.5 security fixes, Alpine 3.25.0 and updated dependencies.
+Preserve existing volumes and reload browser tabs after upgrading.
 Custom command clients must migrate to HTTP POST/NDJSON; see [command execution](command-execution.md).
 Releases
 provide standalone archives, checksums and a multi-platform image; check the
 release page and linked Actions run for publication status.
 
-## Next stable release: v1.1.1
+## v1.1.1 maintenance release
 
-The next release is a maintenance patch with updated dependencies, Alpine 3.25.0
-and the Go 1.27.5 security fixes. It does not introduce a configuration or data
-migration. Review the [release preparation report](reviews/2026-12-11-release-1.1.1.md)
-and the Unreleased changelog before tagging. This version is not published yet;
-the installation commands below continue to use the current stable release.
-
-After the preparation changes reach `main` and its checks pass, publish an
-annotated `v1.1.1` tag. The tag workflow repeats all required checks, publishes
-`toolslib/filebrowser3:1.1.1`, then promotes `1.1`, `1` and `latest` to the same
-digest. Do not move an existing exact-version tag. Update the stable release
-links and Compose default only after publication succeeds.
+This patch does not introduce a configuration or data migration. The
+[release report](reviews/2026-12-11-release-1.1.1.md) records the advisory
+assessment, checks and published image digest. The tag workflow validated
+native amd64/arm64 candidates in both Compose setups before publication.
 
 ## Release channels
 
-- GitHub tags use `v1.1.0`; container tags omit `v`, for example
-  `toolslib/filebrowser3:1.1.0`.
+- GitHub tags use `v1.1.1`; container tags omit `v`, for example
+  `toolslib/filebrowser3:1.1.1`.
 - Release candidates are GitHub prereleases and get only their exact version
   image tag. They never update `latest`, major or minor tags.
 - Stable releases get their exact image tag, then major/minor/`latest` aliases
-  after validation. For 1.1.0, `1.1.0`, `1.1`, `1` and `latest` resolve to the
+  after validation. For 1.1.1, `1.1.1`, `1.1`, `1` and `latest` resolve to the
   same multi-platform digest. The `1.0` channel remains on its existing release.
   Aliases advance within their version channel with later stable releases;
   pin an exact version or digest when upgrades need explicit review.
@@ -94,8 +87,8 @@ Before creating the tag:
 5. Create an annotated tag and push it, for example:
 
    ```text
-   git tag -a v1.1.0 -m "File Browser 3 v1.1.0"
-   git push origin v1.1.0
+   git tag -a v1.1.1 -m "File Browser 3 v1.1.1"
+   git push origin v1.1.1
    ```
 
 The workflow repeats its required checks for the tagged commit. A failed run
@@ -114,7 +107,14 @@ Docker Compose and Node 26 are needed for the repository's secret helper; a Go
 compiler is not required when using `--image`:
 
 ```text
-node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.1.0
+FILEBROWSER_VERSION=1.1.1
+```
+
+Put this pin in your Compose `.env` file, including when using a tagged checkout.
+Then prepare the initial admin secret and start the application:
+
+```text
+node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.1.1
 docker compose -f compose.release.yaml -f compose.loopback.yaml up -d --wait
 ```
 
@@ -126,7 +126,7 @@ proxy, omit `compose.loopback.yaml` so Secure cookies remain enabled.
 Optional Redis is supported with the same override:
 
 ```text
-node docker/local/prepare-secrets.mjs --redis --image toolslib/filebrowser3:1.1.0
+node docker/local/prepare-secrets.mjs --redis --image toolslib/filebrowser3:1.1.1
 docker compose -f compose.release.yaml -f compose.redis.yaml up -d --wait
 ```
 

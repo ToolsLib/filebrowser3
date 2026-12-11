@@ -11,18 +11,29 @@ This fork includes subsequent security fixes, dependency updates, a revised Vue 
 
 ## Stable release
 
-The current stable release is **[v1.1.0](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.1.0)**. It adds an HTTP streaming command console, fixes the one-minute cutoff affecting large downloads, and simplifies settings. Configurable upload/download limits, editable shares and the minimal file workspace are retained. Check [Releases](https://github.com/ToolsLib/filebrowser3/releases) for publication status and artifacts.
+The current stable release is **[v1.1.1](https://github.com/ToolsLib/filebrowser3/releases/tag/v1.1.1)**. This maintenance release includes the Go 1.27.5 security fixes, Alpine 3.25.0 and updated dependencies. The HTTP streaming console, large-download fix, configurable transfer limits, editable shares and minimal file workspace are retained. See [Releases](https://github.com/ToolsLib/filebrowser3/releases) for artifacts and checksums.
 
-Public image: [toolslib/filebrowser3:1.1.0](https://hub.docker.com/r/toolslib/filebrowser3/tags), with linux/amd64 and linux/arm64 variants. `latest` and `1` follow validated stable releases; `1.1` follows the 1.1 release line. The `1.0` channel remains on its existing release. Pin an exact version or digest for controlled upgrades; candidate tags never update stable aliases.
+Public image: [toolslib/filebrowser3:1.1.1](https://hub.docker.com/r/toolslib/filebrowser3/tags), with linux/amd64 and linux/arm64 variants. `latest` and `1` follow validated stable releases; `1.1` follows the 1.1 release line. The `1.0` channel remains on its existing release. Pin an exact version or digest for controlled upgrades; candidate tags never update stable aliases.
 
 ## Try locally
 
 Use Docker Compose and Node 26:
 
 ```text
-git clone --branch v1.1.0 --depth 1 https://github.com/ToolsLib/filebrowser3.git
+git clone --branch v1.1.1 --depth 1 https://github.com/ToolsLib/filebrowser3.git
 cd filebrowser3
-node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.1.0
+```
+
+Create or update the Compose `.env` file with this version pin, including when using the tagged checkout:
+
+```text
+FILEBROWSER_VERSION=1.1.1
+```
+
+Prepare the initial admin secret and start the application:
+
+```text
+node docker/local/prepare-secrets.mjs --image toolslib/filebrowser3:1.1.1
 docker compose -f compose.release.yaml -f compose.loopback.yaml up -d --wait
 ```
 
