@@ -2,14 +2,16 @@
 
 ## Unreleased
 
-Planned stable patch release: **1.1.1**.
+## File Browser 3 — 1.1.1
+
+Maintenance and security patch release.
 
 - Build with Go 1.27.5 and update `golang.org/x/net` to 0.64.0 to address the December Go HTTP/JSON advisories found during release preparation.
 - Update the Alpine runtime to 3.25.0 and the Node build image to 26.14.0; retain digest-pinned images and the integrity-pinned pnpm bootstrap without Corepack.
 - Refresh backend/frontend dependencies and pinned CI actions.
 - Run PR title validation with the read-only `pull_request` event and stabilize browser navigation and command-heartbeat tests.
 
-No configuration or data migration is planned. Preserve served-file, database and configuration volumes when upgrading; reload browser tabs for the updated frontend. Stable publication will advance `1.1.1`, `1.1`, `1` and `latest` to the same validated multi-platform image digest. The exact `1.1.0` and `1.0` channel tags will stay on their existing images.
+No configuration or data migration is required. Preserve served-file, database and configuration volumes when upgrading; reload browser tabs for the updated frontend. Published `1.1.1`, `1.1`, `1` and `latest` resolve to the same validated multi-platform image digest. The exact `1.1.0` and `1.0` channel tags retain their existing images.
 
 ## File Browser 3 — 1.1.0
 
