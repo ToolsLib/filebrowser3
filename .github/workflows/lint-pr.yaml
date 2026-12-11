@@ -1,7 +1,8 @@
 name: "Lint PR"
 
 on:
-  pull_request_target:
+  # Title validation only reads PR metadata; it needs no privileged target event.
+  pull_request:
     types:
       - opened
       - reopened

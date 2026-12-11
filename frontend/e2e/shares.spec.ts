@@ -116,6 +116,10 @@ test("Shares sidebar edits password and duration without changing the public URL
       (await page.request.get(`api/public/dl/${initial.hash}`)).status()
     ).toBe(200);
     await page.goto("settings/profile");
+    // A missing-link assertion can pass before the SPA and session renewal finish.
+    await expect(
+      page.getByRole("heading", { name: "Profile Settings", exact: true })
+    ).toBeVisible();
     await expect(
       page
         .locator("#nav")
