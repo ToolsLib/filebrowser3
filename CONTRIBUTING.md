@@ -19,7 +19,7 @@ We use [Taskfile](https://taskfile.dev/) to manage the different processes (buil
 
 ## Build
 
-Go 1.27.4 is the minimum supported version and the pinned compiler for CI and container builds. Main CI runs backend tests on Linux and Windows; Linux tests include the race detector. Vulnerability scans are available separately in the optional manual workflow. `GOTOOLCHAIN=local` keeps the selected compiler explicit and rejects older compilers. Node 26.13.1 and the pnpm version pinned in `frontend/package.json` build the assets.
+Go 1.27.5 is the minimum supported version and the pinned compiler for CI and container builds. Main CI runs backend tests on Linux and Windows; Linux tests include the race detector. Vulnerability scans are available separately in the optional manual workflow. `GOTOOLCHAIN=local` keeps the selected compiler explicit and rejects older compilers. Node 26.13.1 and the pnpm version pinned in `frontend/package.json` build the assets.
 
 With Node 26.13.1 and npm on your PATH, install the project's pinned pnpm once:
 

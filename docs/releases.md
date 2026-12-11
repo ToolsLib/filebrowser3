@@ -10,6 +10,20 @@ Releases
 provide standalone archives, checksums and a multi-platform image; check the
 release page and linked Actions run for publication status.
 
+## Next stable release: v1.1.1
+
+The next release is a maintenance patch with updated dependencies, Alpine 3.25.0
+and the Go 1.27.5 security fixes. It does not introduce a configuration or data
+migration. Review the [release preparation report](reviews/2026-12-11-release-1.1.1.md)
+and the Unreleased changelog before tagging. This version is not published yet;
+the installation commands below continue to use the current stable release.
+
+After the preparation changes reach `main` and its checks pass, publish an
+annotated `v1.1.1` tag. The tag workflow repeats all required checks, publishes
+`toolslib/filebrowser3:1.1.1`, then promotes `1.1`, `1` and `latest` to the same
+digest. Do not move an existing exact-version tag. Update the stable release
+links and Compose default only after publication succeeds.
+
 ## Release channels
 
 - GitHub tags use `v1.1.0`; container tags omit `v`, for example

@@ -346,13 +346,15 @@ func TestCommandHeartbeatsAfterOutputClosesAndTimeout(t *testing.T) {
 	t.Setenv("FILEBROWSER_COMMAND_TEST_HELPER", "1")
 	root := t.TempDir()
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
-		ctx, cancel := context.WithTimeout(r.Context(), 350*time.Millisecond)
+		// Process creation can exceed 350 ms on Windows under build/AV load.
+		// Leave startup allowance while still checking heartbeats and a real timeout.
+		ctx, cancel := context.WithTimeout(r.Context(), 2*time.Second)
 		defer cancel()
 		cmd := exec.CommandContext(ctx, os.Args[0], "-test.run=^TestCommandProcessHelper$", "--", "closed-output", filepath.Join(root, "never"))
 		_, _ = streamCommand(ctx, w, r, cancel, cmd, 40*time.Millisecond)
 	}))
 	defer server.Close()
-	client := &http.Client{Timeout: 3 * time.Second}
+	client := &http.Client{Timeout: 5 * time.Second}
 	response, err := client.Post(server.URL, "text/plain", http.NoBody)
 	if err != nil {
 		t.Fatal(err)

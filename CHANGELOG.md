@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+Planned stable patch release: **1.1.1**.
+
+- Build with Go 1.27.5 and update `golang.org/x/net` to 0.64.0 to address the December Go HTTP/JSON advisories found during release preparation.
+- Update the Alpine runtime to 3.25.0 and the Node build image to 26.14.0; retain digest-pinned images and the integrity-pinned pnpm bootstrap without Corepack.
+- Refresh backend/frontend dependencies and pinned CI actions.
+- Run PR title validation with the read-only `pull_request` event and stabilize browser navigation and command-heartbeat tests.
+
+No configuration or data migration is planned. Preserve served-file, database and configuration volumes when upgrading; reload browser tabs for the updated frontend. Stable publication will advance `1.1.1`, `1.1`, `1` and `latest` to the same validated multi-platform image digest. The exact `1.1.0` and `1.0` channel tags will stay on their existing images.
+
 ## File Browser 3 — 1.1.0
 
 Stable release of the HTTP streaming command console and large-download fix tested in 1.1.0-rc.1/rc.2, with shorter settings descriptions and labels in English and French.
